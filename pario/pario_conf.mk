@@ -9,6 +9,7 @@ $(DYGILA_DIR)/utils/pioStream $(DYGILA_DIR)/utils/pioInit/containerReserve
 # of path and binary libs into
 # prerequisites & recipes of dyGiLa
 # building and linking rule
+ASCENT_DIR := $(DYGILA_DIR)/libs/ascent/scripts/build_ascent/install/ascent-checkout
 USE_PARIO := ON
 ifeq ($(USE_PARIO), ON)
   include $(ASCENT_DIR)/share/ascent/ascent_config.mk
