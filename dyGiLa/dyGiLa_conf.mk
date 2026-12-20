@@ -1,5 +1,11 @@
 # Makefie of dyGiLa APIs
 
+# inshila backend path
+HILA_DIR := $(DYGILA_DIR)/libs/inshila
+
+# add inshila root makefile
+include $(HILA_DIR)/libraries/main.mk
+
 # *.cpp files searching path
 vpath %.cpp dyGiLa/src dyGiLa/src/utils
 
@@ -7,6 +13,7 @@ vpath %.cpp dyGiLa/src dyGiLa/src/utils
 APP_OPTS += -I $(DYGILA_DIR)/dyGiLa/inc
 
 # Objects path
+# DYGILAAPIs_PATH = $(BUILD_DIR)/build/Targets
 DYGILAAPIs_PATH = build/Targets
 
 # APIs objects, built by HILA pattern rules

@@ -8,6 +8,7 @@ vpath %.cpp matep/src
 APP_OPTS += -I $(DYGILA_DIR)/matep/inc
 
 # Object Path
+# MATEP_PATH = $(BUILD_DIR)/build/Targets
 MATEP_PATH = build/Targets
 
 # matep object, built by HILA pattern rules

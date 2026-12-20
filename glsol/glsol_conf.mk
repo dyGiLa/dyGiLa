@@ -23,6 +23,7 @@ APP_OPTS += -I $(DYGILA_DIR)/glsol/inc -I $(DYGILA_DIR)/utils/AdGR
 # endif
 
 # Objects path
+# GLSOL_PATH = $(BUILD_DIR)/build/Targets
 GLSOL_PATH = build/Targets
 
 # pario objects, built by HILA pattern rules

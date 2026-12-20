@@ -28,6 +28,7 @@ endif
 APP_OPTS += -I $(DYGILA_DIR)/pario/inc
 
 # Object Path
+# PARIO_PATH = $(BUILD_DIR)/build/Targets
 PARIO_PATH = build/Targets
 
 # pario objects, built by HILA pattern rules
@@ -54,7 +55,7 @@ PARIO_OBJECTS = $(PARIO_PATH)/xdmf.o     \
                 $(PARIO_PATH)/actions_insitu.o  \
                 $(PARIO_PATH)/actions_massCurrent.o \
                 $(PARIO_PATH)/actions_spinCurrent.o \
-		        $(PARIO_PATH)/actions_spinCurr_exaslice.o \
+		$(PARIO_PATH)/actions_spinCurr_exaslice.o \
                 $(PARIO_PATH)/actions_AMatrix.o     \
                 $(PARIO_PATH)/actions_AMatrix_exaslice.o \
                 $(PARIO_PATH)/actions_phaseMarker.o \
