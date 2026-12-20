@@ -3,59 +3,32 @@
 # Give the location of the top level distribution directory wrt. this.
 # Can be absolute or relative.
 
-# Absolute UNIX path of library HILA
-# Absolute UNIX path of parallel io library Ascent
-ifeq ($(ARCH), lumi)
-HILA_DIR:= /projappl/project_462000836/insHILA-v0.0.2
-ASCENT_DIR := /projappl/project_462000836/ascent-v0.9.3-mpi/install/ascent-v0.9.3
-#ASCENT_DIR := /projappl/project_462000465/ascent-0.9.3/scripts/build_ascent/install/ascent-develop
-else
-  ifeq ($(ARCH), lumi-hip-CC)
-   HILA_DIR:= /projappl/project_462001603/dyGiLa-develop/libs/inshila
-   ASCENT_DIR := /projappl/project_462001603/dyGiLa-develop/libs/ascent/scripts/build_ascent/install/ascent-checkout
-  endif
-  ifeq ($(ARCH), mahti-cuda)
-   HILA_DIR:= /projappl/project_2014552/insHILA
-#   ASCENT_DIR := /projappl/project_2006478/a-2/install/ascent-v0.9.0
-  endif
-endif
-
-# default ARCH if no ARCH is provided form shell
-ifndef ARCH
- ARCH := vanilla
-endif
-
-# absolute UNIX path of dyGiLa folder
-ifeq ($(ARCH), lumi)
- DYGILA_DIR := /projappl/project_462000836/dyGiLa-develop
-else
-  ifeq ($(ARCH), lumi-hip-CC)
-   DYGILA_DIR := /project/project_462001603/dyGiLa-develop/
-  endif
-  ifeq ($(ARCH), mahti-cuda)
-   DYGILA_DIR := /projappl/project_2014552/dyGiLa-GPU
-  endif
-endif
+# dyGiLa root path,
+# if build happens out-of-tree, one should put dyGiLa source path
+DYGILA_DIR := .
+# DYGILA_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+# BUILD_DIR := $(CURDIR)
 
 APP_OPTS := -DNDIM=3
 #-DEVEN_SITES_FIRST=0
-
 
 # Set default goal and arch
 .DEFAULT_GOAL := dyGiLa
 
 # main path
 MAIN = build/Targets
+# MAIN = $(BUILD_DIR)/build/Targets
 
-# Read in the main makefile contents, incl. platforms
-include $(HILA_DIR)/libraries/main.mk  \
-        $(DYGILA_DIR)/dyGiLa/dyGiLa_conf.mk \
-        $(DYGILA_DIR)/glsol/glsol_conf.mk \
-	$(DYGILA_DIR)/matep/matep_conf.mk \
-        $(DYGILA_DIR)/pario/pario_conf.mk 
+# Read in the makefile contents, incl. platforms
+MK_FILES := $(wildcard $(DYGILA_DIR)/dyGiLa/*.mk \
+                       $(DYGILA_DIR)/glsol/*.mk \
+                       $(DYGILA_DIR)/matep/*.mk \
+                       $(DYGILA_DIR)/pario/*.mk )
+include $(MK_FILES)
 
 # With multiple targets we want to use "make target", not "make build/target".
 # This is needed to carry the dependencies to build-subdir
+# dyGiLa: $(BUILD_DIR)/build/dyGiLa ; @:
 dyGiLa: build/dyGiLa ; @:
 
 # Now the linking step for each target executable
